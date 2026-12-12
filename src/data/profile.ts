@@ -31,7 +31,7 @@ export const socials = {
 };
 
 export const education = {
-  degree: 'B.Tech in Computer Engineering',
+  degree: 'B.Tech in Computer Science',
   institution: 'SGSITS, Indore, India',
   summary:
     'Undergraduate engineering study with a focus on software development, data structures, databases and building applications end to end.',
@@ -112,7 +112,10 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Figma', icon: 'Fg' },
       { name: 'Google Colab', icon: 'GC' },
       { name: 'Clerk', icon: 'Cl' },
-      { name: 'Inngest', icon: 'In' },
+      { name: 'Vercel', icon: 'VR' },
+      { name: 'Render', icon: 'Rn' },
+      { name: 'Docker', icon: 'Dc' },
+      { name: 'ClickUp', icon: 'Cu' },
     ],
   },
   {
@@ -125,6 +128,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'RAG', icon: 'RAG' },
       { name: 'Vector DB', icon: 'VectorDB' },
       { name: 'Embedding', icon: 'Em' },
+      { name: 'MCP', icon: 'MCP' },
     ],
   },
   {
@@ -215,6 +219,7 @@ export const projects: Project[] = [
     contribution:
       'Developed structured input management, integrated Excel datasets, implemented typed examination data handling, and connected scheduling outputs with timetable, seating, and faculty duty views.',
     github: 'https://github.com/Vinamra1918/examgrid',
+    liveDemo: 'https://examgrid1918.vercel.app/',
     accent: 'cyan',
   },
   {
@@ -282,27 +287,116 @@ export const projects: Project[] = [
     ],
     contribution:
       'Developed a system focused on organizing carbon footprint information and tracking estimated environmental impact.',
+    github: 'https://github.com/Salil2005/Carbon-Foot-printing-Calculator',
+    liveDemo: 'https://carbon-app-6g33.onrender.com/',
     accent: 'neon',
   },
 ];
 
 
-export const milestones = [
+export type Certificate = {
+  title: string;
+  issuer: string;
+  score: string;
+  image: string;
+};
+
+export type Milestone = {
+  title: string;
+  text: string;
+  kind?: 'internship' | 'project' | 'certification';
+  certificates?: Certificate[];
+};
+
+export const milestones: Milestone[] = [
   {
     title: 'Software Development Intern – M9Vends',
+    kind: 'internship',
     text: 'May 2026 – Aug 2026 | Worked as a Software Development Intern, rebuilding the company portfolio as a routed React application featuring 7 pages and 26 reusable components. Developed secure user registration and login APIs using Node.js, bcrypt, and JWT, implementing password hashing, 7-day token authentication, asynchronous error handling, and duplicate email validation. Also participated in daily stand-ups and SaaS system design discussions, contributing to application architecture and technical decisions.',
   },
   {
     title: 'Interview Simulator – AI-Powered Assessment Platform',
+    kind: 'project',
     text: 'Aug 2025 – Oct 2026 | Developed an AI-powered interview assessment platform that evaluates candidates in web development and system design using resume-based assessments and adaptive follow-up questions. Implemented a 65/35 weighted scoring mechanism, parallel resume parsing using two API keys, and a three-stage answer evaluation pipeline consisting of gibberish detection, AI classification, and seven-dimensional evaluation. Integrated Groq and Ollama with token optimization, rate-limit management, JSON validation, and fallback mechanisms to improve reliability.',
   },
   {
     title: 'ExamGrid – Exam Timetable and Seating Scheduler',
+    kind: 'project',
     text: 'Jul 2026 – Oct 2026 | Developed a TypeScript-based examination management platform using Next.js and React. Built an editable structured input system with Excel import for five data categories: students, courses, rooms, faculty, and teaching assistants. Integrated separate scheduling workflows for theory examinations and lab quizzes, generating student timetables, seating arrangements, and faculty duty allocations. Implemented three PDF export formats and tested the system with 300+ students, 15+ faculty members, and 10+ examination rooms.',
   },
   {
     title: 'NPTEL Certifications – Elite + Top 5%',
+    kind: 'certification',
     text: 'Achieved Elite certification with Gold and Top 5% recognition in Cloud Computing from IIT Kharagpur with a consolidated score of 90%. Also earned Elite certification with Silver and Top 5% recognition in Big Data Computing from IIT Kanpur with a consolidated score of 85%. These courses strengthened my understanding of cloud computing concepts, large-scale data processing, and distributed computing technologies.',
+    certificates: [
+      {
+        title: 'Cloud Computing',
+        issuer: 'IIT Kharagpur · Elite + Top 5% (Gold)',
+        score: '90%',
+        image: '/certificates/nptel-cloud-computing.jpg',
+      },
+      {
+        title: 'Big Data Computing',
+        issuer: 'IIT Kanpur · Elite + Top 5% (Silver)',
+        score: '85%',
+        image: '/certificates/nptel-big-data.jpg',
+      },
+    ],
+  },
+];
+
+export type JourneyItem = {
+  year: string;
+  title: string;
+  text: string;
+  kind?: 'education' | 'internship' | 'project' | 'certification';
+  certificates?: Certificate[];
+};
+
+export const journey: JourneyItem[] = [
+  {
+    year: '2023 – Present',
+    title: 'B.Tech in Computer Engineering',
+    kind: 'education',
+    text: 'Started undergraduate studies at SGSITS, Indore, focusing on software engineering, data structures, databases, and end-to-end application development.',
+  },
+  {
+    year: 'Aug 2025 – Oct 2026',
+    title: 'Interview Simulator – AI Assessment Platform',
+    kind: 'project',
+    text: 'Built an AI-powered interview assessment platform with resume parsing, adaptive follow-up questions, 65/35 weighted scoring, and Groq/Ollama LLM integration.',
+  },
+  {
+    year: 'May 2026 – Aug 2026',
+    title: 'Software Development Intern – M9Vends',
+    kind: 'internship',
+    text: 'Rebuilt the company portfolio as a 7-page, 26-component React app and engineered secure Node.js, bcrypt, and JWT authentication APIs.',
+  },
+  {
+    year: 'Jul 2026 – Oct 2026',
+    title: 'ExamGrid – Exam Timetable & Seating Scheduler',
+    kind: 'project',
+    text: 'Developed a TypeScript and Next.js scheduling system with Excel import, automated timetables, seating allocations, faculty duties, and PDF exports.',
+  },
+  {
+    year: 'Jul 2026 – Oct 2026',
+    title: 'NPTEL Certifications – Elite + Top 5%',
+    kind: 'certification',
+    text: 'Earned Elite + Top 5% recognition in Cloud Computing (IIT Kharagpur, 90%) and Big Data Computing (IIT Kanpur, 85%).',
+    certificates: [
+      {
+        title: 'Cloud Computing',
+        issuer: 'IIT Kharagpur · Elite + Top 5% (Gold)',
+        score: '90%',
+        image: '/certificates/nptel-cloud-computing.jpg',
+      },
+      {
+        title: 'Big Data Computing',
+        issuer: 'IIT Kanpur · Elite + Top 5% (Silver)',
+        score: '85%',
+        image: '/certificates/nptel-big-data.jpg',
+      },
+    ],
   },
 ];
 
@@ -310,19 +404,19 @@ export const whatIDo = [
   {
     id: 'fullstack',
     title: 'Full Stack Development',
-    text: 'Build scalable web applications using React.js, Next.js, Node.js, and Express.js, combining responsive interfaces with robust backend services.',
+    text: 'Build web applications with React.js, Next.js, Node.js, and Express.js. Recent work includes rebuilding a company portfolio as a routed React app and building TypeScript tools with editable datasets, Excel import, and PDF exports.',
     icon: 'Layers' as const,
   },
   {
     id: 'backend',
     title: 'Backend Engineering',
-    text: 'Develop REST APIs, implement secure authentication using bcrypt and JWT, and work with MongoDB and PostgreSQL to build reliable backend systems.',
+    text: 'Build REST APIs with bcrypt password hashing and JWT authentication. Work with MongoDB and PostgreSQL, and handle async errors and duplicate-record conflicts in API responses.',
     icon: 'Server' as const,
   },
   {
     id: 'ai',
     title: 'AI & LLM Integration',
-    text: 'Integrate LLMs using Groq and Ollama to build adaptive interview simulations, resume analysis, intelligent question generation, and AI-powered evaluation systems.',
+    text: 'Integrate LLMs through Groq and Ollama in an AI interview platform. Built a multi-stage answer pipeline, token budgeting within API limits, and fallbacks for invalid JSON output.',
     icon: 'Sparkles' as const,
   },
 ];

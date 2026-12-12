@@ -115,8 +115,13 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
             <ArrowUpRight size={16} className="transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
           </button>
           {project.liveDemo && (
-            <a href={project.liveDemo} target="_blank" rel="noreferrer" className="text-sm text-zinc-400 hover:text-white">
-              Live demo
+            <a
+              href={project.liveDemo}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-medium text-zinc-300 transition-colors hover:text-neon"
+            >
+              Live demo <ArrowUpRight size={14} aria-hidden />
             </a>
           )}
         </div>
